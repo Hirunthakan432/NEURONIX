@@ -47,16 +47,20 @@ These commands test the standalone line-fitting component; they do not run the R
 | [Turn Calibration v2](docs/experiments/turn-calibration-v2.md) | Right rotation, power 25, 2.0 s | Recorded; operator observed near-in-place rotation |
 | [Turn Calibration v3](docs/experiments/turn-calibration-v3.md) | Right rotation, power 15, 0.5 s | Run confirmed; readings recorded |
 | [Turn Calibration v4](docs/experiments/turn-calibration-v4.md) | Right differential command, power 15, 0.5 s; strongest line sensor recorded | Run confirmed; readings recorded |
-| [Turn Calibration v5](docs/experiments/turn-calibration-v5.md) | Sensor-based stop: sensor 0 above 800 for 2 consecutive samples | Detection confirmed at 0.45 s in one run |\n| [Turn Calibration v6](docs/experiments/turn-calibration-v6.md) | Reverse motor command; sensor 4 above 800 for 2 consecutive samples | Detection confirmed at 0.45 s in one run |
+| [Turn Calibration v5](docs/experiments/turn-calibration-v5.md) | Sensor-based stop: sensor 0 above 800 for 2 consecutive samples | Detection confirmed at 0.45 s in one run |
+| [Turn Calibration v6](docs/experiments/turn-calibration-v6.md) | Reverse motor command; sensor 4 above 800 for 2 consecutive samples | Detection confirmed at 0.45 s in one run |
+| [Turn Calibration v7](docs/experiments/turn-calibration-v7.md) | Full five-sensor capture during reverse motor command | Captured 10 samples over 0.50 s; strongest sensor sequence 2 → 3 → 4 |
 
 Programs:
 - [V1 source](experiments/turn_calibration_v1.cpp)
 - [V2 source](experiments/turn_calibration_v2.cpp)
 - [V3 source](experiments/turn_calibration_v3.cpp)
 - [V4 source](experiments/turn_calibration_v4.cpp)
-- [V5 source](experiments/turn_calibration_v5.cpp)\n- [V6 source](experiments/turn_calibration_v6.cpp)
+- [V5 source](experiments/turn_calibration_v5.cpp)
+- [V6 source](experiments/turn_calibration_v6.cpp)
+- [V7 source](experiments/turn_calibration_v7.cpp)
 
-V3 and V4 produced substantial changes in the five line-sensor readings and distance-sensor readings. V4 recorded the strongest sensor changing from index 2 to 1 to 0. V5 successfully stopped after two consecutive qualifying readings from sensor 0. V6, using the opposite motor command, stopped after two consecutive qualifying readings from sensor 4. These experiments did not measure heading or verify a 90-degree turn. They are calibration data, not validated navigation controllers.
+V3 and V4 produced substantial changes in the five line-sensor readings and distance-sensor readings. V4 recorded the strongest sensor changing from index 2 to 1 to 0. V5 successfully stopped after two consecutive qualifying readings from sensor 0. V6, using the opposite motor command, stopped after two consecutive qualifying readings from sensor 4. V7 captured all five sensors and recorded the strongest-sensor sequence 2 → 3 → 4. These experiments did not measure heading or verify a 90-degree turn. They are calibration data, not validated navigation controllers.
 
 See the [RoboLabs integration notes](docs/robolabs-integration.md) before integrating experimental code.
 
