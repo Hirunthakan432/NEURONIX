@@ -92,7 +92,18 @@ The simulator reported zero collisions and an average black-line distance of 0.3
 
 See [V8 source](../experiments/turn_calibration_v8.cpp) and [V8 results](experiments/turn-calibration-v8.md).
 
-## Development sequence
+
+
+### V9 — Sensor position stabilization
+
+Map 1, seed 1, motor command (-15, +15), 0.05-second sampling, 0.50-second duration, and a three-sample moving-average window. At each sample, the program calculated a raw weighted average of the five sensor indices and compared it with the mean of the most recent three valid raw values.
+
+The raw weighted position increased from 2.072 to 3.483. The smoothed position increased from 2.072 to 3.406; at the final sample it was 0.077 below the raw value. This demonstrates smoothing and its associated lag in one run. The simulator reported zero collisions and an average black-line distance of 0.3 mm.
+
+The weighted value is a sensor-array index, not a world coordinate or heading measurement. This single calibration run does not establish repeatability, validate a navigation controller, or verify a 90-degree turn. A score of 0/100 is expected because the calibration program did not report a line or complete lap checkpoints.
+
+See [V9 source](../experiments/turn_calibration_v9.cpp) and [V9 results](experiments/turn-calibration-v9.md).
+\n## Development sequence
 
 1. Preserve an untouched copy of the original starter program.
 2. Add one algorithm at a time.
