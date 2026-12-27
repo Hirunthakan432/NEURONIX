@@ -23,7 +23,7 @@ The supplied API excerpt does not expose wheel encoders, a gyro, compass, headin
 
 - Ordinary least-squares line fitting in `src/line_fit.cpp`.
 - Basic CMake test scaffold.
-- Turn sensor-capture and detection experiments v1, v2, v3, v4, v5, and v6.
+- Turn sensor-capture and detection experiments v1, v2, v3, v4, v5, v6, and v7.
 
 ### Not yet validated as competition behavior
 
@@ -70,7 +70,13 @@ See [V4 source](../experiments/turn_calibration_v4.cpp) and [V4 results](experim
 
 Map 1, seed 1, motor command `(+15, -15)`, 0.05-second sampling, maximum duration 1.0 second. The program stopped when sensor 0 was strongest with a value of at least 800 for two consecutive samples. It confirmed readings of 915 at 0.40 seconds and 902 at 0.45 seconds, then stopped the motors. This confirms the detection condition in one run only; it does not measure heading or validate a 90-degree turn.
 
-See [V5 source](../experiments/turn_calibration_v5.cpp) and [V5 results](experiments/turn-calibration-v5.md).\n\n### V6 — Reverse-direction line detection\n\nMap 1, seed 1, motor command `(-15, +15)`, 0.05-second sampling, maximum duration 1.0 second. The target was sensor 4, with a threshold of 800 and two consecutive confirmations. The strongest sensor progressed from index 2 to index 3 and then index 4. Sensor 4 returned 914 at 0.40 seconds and 902 at 0.45 seconds, satisfying the stop condition. The simulator reported zero collisions and an average black-line distance of 0.3 mm. This is one successful calibration run; it does not measure heading or verify a 90-degree turn.\n\nSee [V6 source](../experiments/turn_calibration_v6.cpp) and [V6 results](experiments/turn-calibration-v6.md).
+See [V5 source](../experiments/turn_calibration_v5.cpp) and [V5 results](experiments/turn-calibration-v5.md).
+
+### V6 — Reverse-direction line detection
+
+Map 1, seed 1, motor command `(-15, +15)`, 0.05-second sampling, maximum duration 1.0 second. The target was sensor 4, with a threshold of 800 and two consecutive confirmations. The strongest sensor progressed from index 2 to index 3 and then index 4. Sensor 4 returned 914 at 0.40 seconds and 902 at 0.45 seconds, satisfying the stop condition. The simulator reported zero collisions and an average black-line distance of 0.3 mm. This is one successful calibration run; it does not measure heading or verify a 90-degree turn.
+
+See [V6 source](../experiments/turn_calibration_v6.cpp) and [V6 results](experiments/turn-calibration-v6.md).
 
 ## Development sequence
 
@@ -87,3 +93,10 @@ See [V5 source](../experiments/turn_calibration_v5.cpp) and [V5 results](experim
 The reusable `neuronix::fit_line` function estimates `y = m*x + c` from measured points. It is independent of the RoboLabs API and can be tested locally with CMake.
 
 Filtering, coordinate conversion, and sample selection belong in the RoboLabs integration layer.
+
+
+### V7 — Full sensor capture
+
+Map 1, seed 1, motor command `(-15, +15)`, 0.05-second sampling, 0.50-second duration. The program recorded all five line sensors at each sample. The strongest sensor sequence was 2 at 0.05–0.10 seconds, 3 at 0.15–0.35 seconds, and 4 at 0.40–0.50 seconds. The simulator reported zero collisions and an average black-line distance of 0.3 mm. This is a single calibration run and does not measure heading or verify a 90-degree turn.
+
+See [V7 source](../experiments/turn_calibration_v7.cpp) and [V7 results](experiments/turn-calibration-v7.md).
