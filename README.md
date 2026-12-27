@@ -39,13 +39,22 @@ cmake --build build
 
 These commands test the standalone line-fitting component; they do not run the RoboLabs simulator program.
 
-## Latest RoboLabs experiment
+## RoboLabs calibration experiments
 
-**Turn Calibration v1** captured 20 sensor samples during a 2-second left-rotation command on `practice_easy`, seed 1. The test is open-loop and does not verify a 90-degree turn.
+| Experiment | Configuration | Status |
+|---|---|---|
+| [Turn Calibration v1](docs/experiments/turn-calibration-v1.md) | Left rotation, power 25, 2.0 s | Recorded |
+| [Turn Calibration v2](docs/experiments/turn-calibration-v2.md) | Right rotation, power 25, 2.0 s | Recorded |
+| [Turn Calibration v3](docs/experiments/turn-calibration-v3.md) | Right rotation, power 15, 0.5 s | Program uploaded; valid run pending |
 
-- [Calibration program](experiments/turn_calibration_v1.cpp)
-- [Calibration results](docs/experiments/turn-calibration-v1.md)
-- [RoboLabs integration notes](docs/robolabs-integration.md)
+Programs:
+- [V1 source](experiments/turn_calibration_v1.cpp)
+- [V2 source](experiments/turn_calibration_v2.cpp)
+- [V3 source](experiments/turn_calibration_v3.cpp)
+
+The V2 run was observed to rotate almost in place. Sensor readings do not directly measure heading, so none of these experiments proves a 90-degree turn. The latest pasted output after sharing V3 still matched V2 (0.10-second intervals through 2.00 seconds); it has not been mislabeled as V3 data.
+
+See the [RoboLabs integration notes](docs/robolabs-integration.md) before integrating experimental code.
 
 ## Team
 
