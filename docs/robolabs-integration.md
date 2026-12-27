@@ -50,9 +50,11 @@ See [V2 source](../experiments/turn_calibration_v2.cpp) and [V2 results](experim
 
 ### V3 — Controlled right turn
 
-The V3 program uses motor command `(+15, -15)`, 0.05-second sampling, and 10 samples (0.50 seconds). The latest output supplied after the V3 code was shared matched V2's 0.10-second/2.00-second run, so no V3 results are claimed yet.
+Map 1, seed 1, motor command `(+15, -15)`, 0.05-second sampling, 10 samples (0.50 seconds). The run was confirmed by the V3 header, 0.05-second timestamps, and completion message.
 
-See [V3 source](../experiments/turn_calibration_v3.cpp) and [V3 status](experiments/turn-calibration-v3.md).
+The centre line sensor changed from 928 to 44, while the leftmost line sensor changed from 60 to 911. Front distance changed from 1969 mm to 472 mm. The simulator reported zero collisions and an average black-line distance of 0.3 mm. These readings do not measure heading or prove a 90-degree turn.
+
+See [V3 source](../experiments/turn_calibration_v3.cpp) and [V3 results](experiments/turn-calibration-v3.md).
 
 ## Development sequence
 
