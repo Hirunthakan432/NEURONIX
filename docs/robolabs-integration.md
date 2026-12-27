@@ -23,7 +23,7 @@ The supplied API excerpt does not expose wheel encoders, a gyro, compass, headin
 
 - Ordinary least-squares line fitting in `src/line_fit.cpp`.
 - Basic CMake test scaffold.
-- Turn sensor-capture experiment in `experiments/turn_calibration_v1.cpp`.
+- Turn sensor-capture experiments v1, v2, and v3.
 
 ### Not yet validated as competition behavior
 
@@ -34,11 +34,25 @@ The supplied API excerpt does not expose wheel encoders, a gyro, compass, headin
 - Line-following controller tuning.
 - End-to-end line report from measured box coordinates.
 
-## Turn Calibration v1
+## Turn calibration experiments
 
-The first calibration run used map 1, seed 1, motor commands (-25, +25), 0.10-second sampling, and 20 samples. It captured all five line sensors and three distance sensors. The run did not measure heading, so it does not establish a 90-degree turn.
+### V1 — Left rotation
 
-See [the full experiment record](experiments/turn-calibration-v1.md).
+Map 1, seed 1, motor command `(-25, +25)`, 0.10-second sampling, 20 samples (2 seconds). The experiment captured five line sensors and three distance sensors. It did not measure heading.
+
+See [V1 results](experiments/turn-calibration-v1.md).
+
+### V2 — Right rotation
+
+Map 1, seed 1, motor command `(+25, -25)`, 0.10-second sampling, 20 samples (2 seconds). The operator observed that the robot rotated almost in place. The sensor readings changed substantially, but they do not establish a rotation angle or a 90-degree turn.
+
+See [V2 source](../experiments/turn_calibration_v2.cpp) and [V2 results](experiments/turn-calibration-v2.md).
+
+### V3 — Controlled right turn
+
+The V3 program uses motor command `(+15, -15)`, 0.05-second sampling, and 10 samples (0.50 seconds). The latest output supplied after the V3 code was shared matched V2's 0.10-second/2.00-second run, so no V3 results are claimed yet.
+
+See [V3 source](../experiments/turn_calibration_v3.cpp) and [V3 status](experiments/turn-calibration-v3.md).
 
 ## Development sequence
 
