@@ -23,7 +23,7 @@ The supplied API excerpt does not expose wheel encoders, a gyro, compass, headin
 
 - Ordinary least-squares line fitting in `src/line_fit.cpp`.
 - Basic CMake test scaffold.
-- Turn sensor-capture experiments v1, v2, v3, and v4.
+- Turn sensor-capture and detection experiments v1, v2, v3, v4, and v5.
 
 ### Not yet validated as competition behavior
 
@@ -65,6 +65,12 @@ The strongest sensor changed from index 2 at the start, to index 1 during the mi
 This is evidence of a changing sensor response during the motor command, not a measurement of heading. It does not establish a 90-degree turn.
 
 See [V4 source](../experiments/turn_calibration_v4.cpp) and [V4 results](experiments/turn-calibration-v4.md).
+
+### V5 — Adaptive line detection
+
+Map 1, seed 1, motor command `(+15, -15)`, 0.05-second sampling, maximum duration 1.0 second. The program stopped when sensor 0 was strongest with a value of at least 800 for two consecutive samples. It confirmed readings of 915 at 0.40 seconds and 902 at 0.45 seconds, then stopped the motors. This confirms the detection condition in one run only; it does not measure heading or validate a 90-degree turn.
+
+See [V5 source](../experiments/turn_calibration_v5.cpp) and [V5 results](experiments/turn-calibration-v5.md).
 
 ## Development sequence
 
