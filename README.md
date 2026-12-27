@@ -4,7 +4,7 @@ Autonomous robotics software developed by team **NEURONIX** for RoboGames 2027.
 
 ## Project status
 
-🚧 **In development** — algorithms will be validated in RoboLabs before being treated as competition-ready.
+🚧 **In development** — algorithms are being tested individually in RoboLabs before being treated as competition-ready.
 
 ## Goals
 
@@ -19,6 +19,7 @@ Autonomous robotics software developed by team **NEURONIX** for RoboGames 2027.
 ```text
 .
 ├── docs/                 # Design notes and RoboLabs integration guide
+├── experiments/          # Simulator calibration programs and records
 ├── include/neuronix/     # Reusable C++ interfaces
 ├── src/                  # Algorithm implementations
 ├── tests/                # Standalone algorithm tests
@@ -26,7 +27,7 @@ Autonomous robotics software developed by team **NEURONIX** for RoboGames 2027.
 └── README.md
 ```
 
-## Build and run the algorithm tests
+## Build and run the standalone algorithm tests
 
 Requires a C++17 compiler and CMake.
 
@@ -36,9 +37,15 @@ cmake --build build
 ./build/neuronix_tests
 ```
 
-## RoboLabs integration
+These commands test the standalone line-fitting component; they do not run the RoboLabs simulator program.
 
-The RoboLabs starter program and its robot API are platform-specific. We will integrate verified algorithms with the exact starter code rather than inventing replacement API calls. See [the integration notes](docs/robolabs-integration.md).
+## Latest RoboLabs experiment
+
+**Turn Calibration v1** captured 20 sensor samples during a 2-second left-rotation command on `practice_easy`, seed 1. The test is open-loop and does not verify a 90-degree turn.
+
+- [Calibration program](experiments/turn_calibration_v1.cpp)
+- [Calibration results](docs/experiments/turn-calibration-v1.md)
+- [RoboLabs integration notes](docs/robolabs-integration.md)
 
 ## Team
 
