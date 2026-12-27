@@ -103,6 +103,17 @@ The raw weighted position increased from 2.072 to 3.483. The smoothed position i
 The weighted value is a sensor-array index, not a world coordinate or heading measurement. This single calibration run does not establish repeatability, validate a navigation controller, or verify a 90-degree turn. A score of 0/100 is expected because the calibration program did not report a line or complete lap checkpoints.
 
 See [V9 source](../experiments/turn_calibration_v9.cpp) and [V9 results](experiments/turn-calibration-v9.md).
+\n
+
+### V10 — Adaptive sensor stabilization
+
+Map 1, seed 1, motor command (-15, +15), 0.05-second sampling, and 0.50-second duration. The program compared raw weighted sensor position, a three-sample moving average, and adaptive exponential smoothing. The adaptive coefficient was 0.25 for smaller changes and 0.75 when the difference from the current adaptive estimate reached 0.30 sensor-index units.
+
+At 0.50 seconds, raw position was 3.483, moving average was 3.406, and adaptive position was 3.377. The simulator reported zero collisions and an average black-line distance of 0.3 mm. This is one calibration run; it does not establish repeatability or validate a navigation controller.
+
+The weighted value is a sensor-array index, not a world coordinate or heading. The experiment does not measure turn angle or verify a 90-degree turn. A score of 0/100 is expected because the calibration program did not report a line or complete lap checkpoints.
+
+See [V10 source](../experiments/turn_calibration_v10.cpp) and [V10 results](experiments/turn-calibration-v10.md).
 \n## Development sequence
 
 1. Preserve an untouched copy of the original starter program.
