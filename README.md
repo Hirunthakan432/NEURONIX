@@ -46,13 +46,15 @@ These commands test the standalone line-fitting component; they do not run the R
 | [Turn Calibration v1](docs/experiments/turn-calibration-v1.md) | Left rotation, power 25, 2.0 s | Recorded |
 | [Turn Calibration v2](docs/experiments/turn-calibration-v2.md) | Right rotation, power 25, 2.0 s | Recorded; operator observed near-in-place rotation |
 | [Turn Calibration v3](docs/experiments/turn-calibration-v3.md) | Right rotation, power 15, 0.5 s | Run confirmed; readings recorded |
+| [Turn Calibration v4](docs/experiments/turn-calibration-v4.md) | Right differential command, power 15, 0.5 s; strongest line sensor recorded | Run confirmed; readings recorded |
 
 Programs:
 - [V1 source](experiments/turn_calibration_v1.cpp)
 - [V2 source](experiments/turn_calibration_v2.cpp)
 - [V3 source](experiments/turn_calibration_v3.cpp)
+- [V4 source](experiments/turn_calibration_v4.cpp)
 
-V3 produced a substantial change in the five line-sensor readings and distance-sensor readings. The experiment did not measure heading or verify a 90-degree turn. It is calibration data, not a validated navigation controller.
+V3 and V4 produced substantial changes in the five line-sensor readings and distance-sensor readings. V4 recorded the strongest sensor changing from index 2 to 1 to 0. These experiments did not measure heading or verify a 90-degree turn. They are calibration data, not validated navigation controllers.
 
 See the [RoboLabs integration notes](docs/robolabs-integration.md) before integrating experimental code.
 
