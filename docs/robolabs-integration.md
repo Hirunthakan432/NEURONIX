@@ -114,7 +114,15 @@ At 0.50 seconds, raw position was 3.483, moving average was 3.406, and adaptive 
 The weighted value is a sensor-array index, not a world coordinate or heading. The experiment does not measure turn angle or verify a 90-degree turn. A score of 0/100 is expected because the calibration program did not report a line or complete lap checkpoints.
 
 See [V10 source](../experiments/turn_calibration_v10.cpp) and [V10 results](experiments/turn-calibration-v10.md).
-\n## Development sequence
+\n### V11 — Sensor quality diagnostics
+
+V11 extends the V10 comparison with validation of each five-sensor frame. Readings outside 0–1000 and frames with a zero total are rejected and counted. Valid frames are logged with all five readings, strongest sensor, signal sum, raw weighted sensor index, three-sample moving average, and adaptive exponential estimate.
+
+A provisional quality index is also logged from normalized total signal and peak signal strength. It is an uncalibrated diagnostic heuristic, not a probability or validated confidence score, and must not be used as a control threshold until calibrated against known simulator situations. The V11 experiment uses the same short (-15, +15) calibration command and does not validate turning, lap completion, heading, or line reporting.
+
+See [V11 source](../experiments/turn_calibration_v11.cpp) and [V11 results](experiments/turn-calibration-v11.md).
+
+## Development sequence
 
 1. Preserve an untouched copy of the original starter program.
 2. Add one algorithm at a time.
